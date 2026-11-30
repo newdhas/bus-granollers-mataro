@@ -427,7 +427,7 @@
           ],
           "pairs": [
             {
-              "raw_name": "--- --- ---ANADA:DireccióH deMataró .",
+              "raw_name": "--- --- ---ANADA: Direcció H. de Mataró",
               "name": "Hospital de Mataró",
               "count": 116,
               "first": [
@@ -472,7 +472,7 @@
               ]
             },
             {
-              "raw_name": "eccióRod",
+              "raw_name": "ecció Rod",
               "name": "Rodalies",
               "count": 45,
               "first": [
@@ -503,7 +503,7 @@
           ],
           "pairs": [
             {
-              "raw_name": "ANADA:DireccióH deMataró .",
+              "raw_name": "ANADA: Direcció H. de Mataró",
               "name": "Hospital de Mataró",
               "count": 116,
               "first": [
@@ -548,7 +548,7 @@
               ]
             },
             {
-              "raw_name": "eccióRod",
+              "raw_name": "ecció Rod",
               "name": "Rodalies",
               "count": 45,
               "first": [
