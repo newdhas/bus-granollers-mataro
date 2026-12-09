@@ -26,9 +26,13 @@ export const HOLIDAYS = new Set([
   "2026-12-25","2026-12-26",
   "2026-05-15","2026-08-28", // Granollers
   "2026-05-25","2026-07-27", // Mataró
+  // Festivos autonómicos 2027 de Cataluña (Ordre EMT/52/2026).
+  "2027-01-01","2027-01-06","2027-03-26","2027-03-29","2027-05-01",
+  "2027-06-24","2027-09-11","2027-10-12","2027-11-01","2027-12-06",
+  "2027-12-08","2027-12-25",
 ]);
 
-export const HOLIDAY_YEARS = new Set([2026]);
+export const HOLIDAY_YEARS = new Set([2026, 2027]);
 
 const p = (departure, arrival, saturdayOnly = false) => ({ departure, arrival, saturdayOnly });
 

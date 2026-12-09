@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { TIMETABLES } from "./data.js";
+import { HOLIDAY_YEARS, TIMETABLES } from "./data.js";
 import { STOP_CHOICES, STOP_TIMETABLES } from "./stops-data.js";
 import {
   getScheduleType,
@@ -107,4 +107,29 @@ test("las horas de cada fila de paradas avanzan en orden y sin saltos imposibles
       }
     }
   }
+});
+
+test("Año Nuevo y Reyes de 2027 tienen horario festivo; el 7 de enero es laborable", () => {
+  assert.ok(HOLIDAY_YEARS.has(2027));
+  for (const day of [1, 6]) {
+    assert.equal(getScheduleType(new Date(2027, 0, day, 12)), "winter");
+  }
+  assert.equal(getScheduleType(new Date(2027, 0, 7, 12)), "weekday");
+});
+
+test("el Primero de Mayo de 2027 no incluye expediciones exclusivas de sábado", () => {
+  for (const direction of ["toMataro", "toGranollers"]) {
+    const { defaultOrigin, defaultDestination } = STOP_CHOICES[direction];
+    for (const [day, expected] of [[1, false], [8, true]]) {
+      const date = new Date(2027, 4, day, 12);
+      assert.equal(tripsForDate(date, direction).some(t => t.saturdayOnly), expected);
+      assert.equal(tripsForStopsDate(date, direction, defaultOrigin, defaultDestination)
+        .some(t => t.saturdayOnly), expected);
+    }
+  }
+});
+
+test("se mantienen la cobertura y el horario de Navidad de 2026", () => {
+  assert.ok(HOLIDAY_YEARS.has(2026));
+  assert.equal(getScheduleType(new Date(2026, 11, 25, 12)), "winter");
 });
